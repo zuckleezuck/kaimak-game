@@ -406,12 +406,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .card{background:var(--cream);border-radius:16px;box-shadow:0 4px 0 #3a1d1433,0 10px 24px #0008}
 #hud{position:fixed;inset:8px 8px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:5}
 #hud>*{pointer-events:auto}
-#stat{padding:7px 11px 9px;width:min(268px,64vw)}
+#stat{padding:7px 11px 9px;width:min(268px,64vw);overflow:hidden}
 #stat .row{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap}
 #where{font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--wood)}
 #billb{padding:3px 9px;font-size:12px;background:var(--plum);color:#fff;border-radius:9px;white-space:nowrap;min-height:30px}
 #bill{font-size:19px;font-weight:700;line-height:1.25;white-space:nowrap}
-.badge{background:var(--red);color:#fff;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700;line-height:1.5}
+.badge{background:var(--red);color:#fff;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#flags{gap:4px;margin-top:4px;min-height:0}
 .badge.sm{background:#6d7f86}
 .badge.kai{background:#1b1b1b;color:var(--kai)}
 .bar{display:grid;grid-template-columns:54px 1fr 22px;align-items:center;gap:6px;font-size:11px;margin-top:2px}
@@ -427,6 +428,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .bub{background:#fff;border-radius:14px;padding:7px 12px 7px 7px;max-width:min(260px,76vw);width:max-content;font-size:14px;line-height:1.28;display:flex;gap:7px;align-items:center;box-shadow:0 4px 14px #0006;transform:translate(-50%,-100%)}
 .bub::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
 .bub.long{max-width:min(320px,84vw);font-size:13px}
+.bub .bw{min-width:0;display:block}
+.bub .bn{display:block;font-size:10px;font-weight:700;color:#8b4022;line-height:1.15;margin-bottom:1px}
+.bub .bt{display:block}
 .av{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;overflow:hidden;background-size:cover;background-position:center top;color:#fff}
 .av.azat{background-color:#f2f0ec;color:#232c3b;box-shadow:inset 0 0 0 3px #232c3b}
 .av.alim{background-color:#7d715c;color:#fff}
@@ -502,11 +506,12 @@ body.dlgopen #pad,body.dlgopen #eb{display:none}
 <div id="hud" class="hide">
   <div id="stat" class="card">
     <div class="row"><span id="where">Каймак • вечер</span><button id="billb">Счёт →</button></div>
-    <div class="row"><span id="bill">0 ₸</span><span id="degd" class="badge hide">Мадик поплыл</span><span id="noised" class="badge hide">Шум!</span></div>
+    <div class="row"><span id="bill">0 ₸</span></div>
     <div class="bar" style="--k:#f39a2d"><span>Вайб</span><i id="b-vibe"></i><span id="n-vibe"></span></div>
     <div class="bar" style="--k:#c8262c"><span>Сытость</span><i id="b-sat"></i><span id="n-sat"></span></div>
     <div class="bar" style="--k:#7b5bd6"><span>Градус</span><i id="b-deg"></i><span id="n-deg"></span></div>
     <div class="bar" style="--k:#3f8f88"><span>Шум</span><i id="b-noise"></i><span id="n-noise"></span></div>
+    <div class="row" id="flags"><span id="degd" class="badge hide">Мадик поплыл</span><span id="noised" class="badge hide">Шум!</span></div>
   </div>
   <div id="tools">
     <button id="help" aria-label="Памятка: что где">?</button><button id="night" aria-label="Свет">☾</button><button id="mute" aria-label="Звук">🔊</button><button id="rl" aria-label="Повернуть камеру влево">⟲</button><button id="rr" aria-label="Повернуть камеру вправо">⟳</button><button id="reset">Сброс</button>
@@ -4855,12 +4860,14 @@ const avatar = who => {
 const chars = {}; let me, waiterC; const npcs = []; const bubs = {};
 function say(c, text, sec) {
   if (!c) return; text = soften(text);
-  if (bubs[c.who]) bubs[c.who].el.remove();
+  if (bubs[c.who || c.name]) bubs[c.who || c.name].el.remove();
   const el = document.createElement('div'); el.className = 'fl';
-  el.innerHTML = `<div class="bub${text.length > 105 ? ' long' : ''}">${avatar(c.who)}<span></span></div>`;
-  el.querySelector('span:last-child').textContent = text;
+  el.innerHTML = `<div class="bub${text.length > 105 ? ' long' : ''}">${avatar(c.who || c)}<span class="bw"><b class="bn"></b><span class="bt"></span></span></div>`;
+  el.querySelector('.bn').textContent = nameOf(c.who || c);
+  el.querySelector('.bt').textContent = text;
   document.body.append(el);
-  bubs[c.who] = { el, c, text, t: sec || clamp(1.8 + text.length * .05, 2.4, 7) };
+  const key = c.who || c.name || 'caller';
+  bubs[key] = { el, c, text, t: sec || clamp(1.8 + text.length * .05, 2.4, 7) };
   SFX.pop(); return wait(sec || clamp(1.1 + text.length * .035, 1.6, 4.6));
 }
 function toast(t) {
@@ -5649,7 +5656,7 @@ function portrait(w) {
   k.position.set(0, 1.85, 8); k.lookAt(0, .95, 0); r.render(s, k);
   const u = cv.toDataURL(); p.add(c.g); c.g.visible = false; r.dispose(); r.forceContextLoss(); return u;
 }
-$('pick').innerHTML = FRIENDS.map(w => `<button data-w="${w}"><span class="ph">${avatar(w)}</span><b>${CONFIG.names[w]}</b><i>${CONFIG.roles[w]}</i></button>`).join('');
+$('pick').innerHTML = FRIENDS.map(w => `<button data-w="${w}"><span class="ph">${avatar(w)}</span><b>${CONFIG.names[w]}</b></button>`).join('');
 for (const b of $('pick').children) { b.querySelector('.ph').style.backgroundImage = `url(${portrait(b.dataset.w)})`; b.onclick = () => begin(newState(b.dataset.w), true); }
 function showTitle() {
   $('title').classList.remove('hide'); $('hud').classList.add('hide'); $('final').classList.remove('on');
@@ -5682,7 +5689,7 @@ function begin(s, fresh) {
 window.KAIMAK = {
   begin, showTitle, get S() { return S; }, get me() { return me; }, get npcs() { return npcs; }, get waiter() { return waiterC; },
   get cur() { return cur; }, get busy() { return busy; }, get dlg() { return dlg; }, T0, I, hit, findPath, go, walkTo, SEAT,
-  smoke: smokeFlow, bill: billFlow, table: tableMenu, porch: porchFlow, tv: tvFlow, push: pushEvent, end: endNight, chars,
+  smoke: smokeFlow, bill: billFlow, table: tableMenu, porch: porchFlow, tv: tvFlow, push: pushEvent, end: endNight, chars, hud,
   demo: (k) => {
     if (!S) return;
     if (k === 'smoke') {
