@@ -76,7 +76,7 @@ const CONFIG = {
   /* --- напитки: deg — градус, noise — шум, sat — сытость --- */
   drinks: {
     beer:   { t: 'Пиво разливное', price: 1200, deg: 7,  noise: 5,  sat: 4, line: 'Пиво холодное, кружка мокрая, жизнь налаживается.' },
-    vodka:  { t: 'Водка покрепче', price: 1500, deg: 19, noise: 13, sat: -2, line: 'Водка. Азат говорит, что это «для разогрева судей».' },
+    cognac: { t: 'Коньяк 5 звёзд', price: 1900, deg: 22, noise: 12, sat: -2, line: 'Коньяк «5 звёзд». Азат говорит, что это «для разогрева судей», и ему никто не верит.' },
     cola:   { t: 'Кола',           price: 800,  deg: 0,  noise: 2,  sat: 6, line: 'Кола. Священный напиток Аяна.' }
   },
 
@@ -221,7 +221,7 @@ const CONFIG = {
     { lines: [['kassym', 'Питч готов. Три слайда, инвестор кивает.'], ['azat', 'Касым, у тебя питч готов с 2009-го.'], ['kassym', 'И что? В следующем квартале, бля.']] },
     { lines: [['ayan', 'Стоп, не двигайтесь, снимаю. Баурсак в фокусе, вы в размытии.'], ['azat', 'Я не в размытии, я в рехабе был.'], ['ayan', 'Это одно и то же, брат.']] },
     { lines: [['alim', '2026-й: шестьдесят пять очков и второе место. Кто объяснит?'], ['azat', 'Судья, пидор.'], ['alim', 'Судья в тридцати четырёх турах?'], ['azat', 'Да!']] },
-    { lines: [['madik', 'Счёт поделим поровну, всем по фигу.'], ['alim', 'У меня калькулятор.'], ['azat', 'У меня нет прав, но есть гордость.'], ['ayan', 'Гордость в счёт не принимается.']] },
+    { lines: [['madik', 'Счёт поделим поровну, всем по фигу.'], ['ayan', 'Считаем по-честному: кто что заказал, тот за то и платит.'], ['azat', 'У меня нет прав, но есть гордость.'], ['kassym', 'Гордость в счёт не принимается, Азат.']] },
     { lines: [['kassym', 'Ещё баурсаков?'], ['azat', 'Я после рехаба ем как в последний раз.'], ['alim', 'Ты и до рехаба так ел, не выдумывай.']] }
   ],
   /* --- подколы: бьём прямо по тому, что есть --- */
@@ -246,8 +246,8 @@ const CONFIG = {
     tableEmpty: ['Стол пустой, как трибуна «Жас Кырана». Заказываем, бля?', 'Ребята, а пожрать? Мы что, пиво закусываем разговорами, пидоры?', 'Я один тут ем или как?'],
     azatLoud:   ['Азат, тише, бля, у соседей дети!', 'Азат, ты не в секторе, ты в заведении, ёпта.', 'Азат, ещё раз крикнешь — официант нас высадит, и правильно.'],
     ayanCola:   ['Аян, ты всю жизнь на коле, и в этом твоя сила.', 'Аян пьёт только колу. У него градус как у трезвого водителя.', 'Аян, тебе точно колу, а не «как всем»?'],
-    bill40:     ['Сорок тысяч уже. Алим, не смотри на счётницу, тебе плохо будет.', 'Счёт растёт. Мы дошли до стадии, где «ещё по одной» стоит как абонемент на «Жас Кыран».'],
-    bill60:     ['Шестьдесят! Мы что, этот стол выкупили?', 'Алим уже считает в уме и, судя по лицу, плачет.'],
+    bill40:     ['Сорок тысяч уже. Кто-нибудь, отвернитесь от счётницы.', 'Счёт растёт. Мы дошли до стадии, где «ещё по одной» стоит как абонемент на «Жас Кыран».'],
+    bill60:     ['Шестьдесят! Мы что, этот стол выкупили?', 'Шестьдесят тысяч. Всё, про счёт молчим до самого конца, но вечер запомним.'],
     lowVibe:    ['Что-то все скисли, бля. Азат, скажи тост, ты умеешь.', 'Атмосфера как в очереди в ЦОНе, пиздец.'],
     highVibe:   ['Вот это вечер, бля! Вот за это я вас и люблю, пидоров.', 'Смотрите, мы снова как в 2009-м. Только счета больше, сука.'],
     alimClock:  ['Алим, сколько времени?', 'Алим посмотрел на часы и вздохнул. Значит, всё серьёзно.', 'Алим, ты уже три раза на часы посмотрел. Тебя дома ждут, а ты сидишь.']
@@ -300,7 +300,7 @@ const CONFIG = {
     { id: 'tandyr', from: 'Кухня «Каймака»', tag: 'kitchen',
       line: 'Ваш шашлык в тандыре готов. Заберите, пока горячий.',
       choices: [
-        { t: 'Сходить за шашлыком', vibe: 6, sat: 24, bill: 3800, reply: 'Шашлык в руках, руки в масле, все счастливы. Алим уже считает.' },
+        { t: 'Сходить за шашлыком', vibe: 6, sat: 24, bill: 3800, reply: 'Шашлык в руках, руки в масле, все счастливы. Азат уже тянется к тандыру за добавкой.' },
         { t: 'Пусть остынет', vibe: -3, reply: 'Через десять минут принесли остывший шашлык. Азат сказал всё, что думает.' },
         { t: 'Отдать соседнему столу', vibe: 3, reply: 'Соседний стол теперь машет нам и угощает чаем. Дешёвый способ купить друзей.' }
       ] },
@@ -315,7 +315,7 @@ const CONFIG = {
       line: 'Машина ждёт. Платное ожидание — 200 ₸ в минуту.',
       choices: [
         { t: 'Выйти и уехать', vibe: -6, reply: 'Все замахали руками: «да ну, ещё по одной». Такси уехало без тебя.' },
-        { t: 'Попросить подождать', vibe: 3, bill: 1200, reply: 'Ожидание съело полторы тысячи. Алим молча записал это в свой блокнот.' },
+        { t: 'Попросить подождать', vibe: 3, bill: 1200, reply: 'Ожидание съело полторы тысячи. Азат сказал «да ладно, поехали», но никто не встал.' },
         { t: 'Отменить', vibe: 2, reply: 'Отменил. Водитель поставил одну звезду. Первый раз в жизни, и так обидно.' }
       ] },
     { id: 'family', from: 'Жена Алима', tag: 'family',
@@ -335,19 +335,22 @@ const CONFIG = {
     opts: {
       share:    'Поровну',
       cola:     'Вычесть колу Аяна',
-      vodka:    'Водку на Азата',
+      vodka:    'Коньяк на Азата',
       discount: 'Скидка легендам «Южного Барса»',
-      calc:     'Пусть Алим посчитает на калькуляторе',
+      calc:     'Поделить поровну, без разборов',
+      stay:     'Сидим дальше',
       pay:      'Оплатить'
     },
     colaOk:   'Аян пил только колу. Это правда, я видел. Вычту 800 ₸.',
     colaNo:   'Молодой человек, у меня в счёте и так одна кола. Не солидно.',
-    vodkaOk:  'Водку на Азата? Он с рехаба, но сам согласился. Хорошо, записываю.',
-    vodkaNo:  'Азат говорит, что водку пили все. Азат очень громко это говорит.',
+    vodkaOk:  'Коньяк на Азата? Он с рехаба, но сам согласился. Хорошо, записываю.',
+    vodkaNo:  'Азат говорит, что коньяк пили все. Азат очень громко это говорит.',
     discOk:   '«Южный Барс»? С 2009-го? Ладно, минус 10%. Мне самому интересно.',
     discNo:   'Скидку дают ветеранам. Вы в 2009-м на «Динамо» стояли? Докажите.',
-    calcOk:   'Пусть считает. Только недолго, у меня ещё три стола.',
-    calcNo:   'Он уже два раза пересчитал по своим данным. Я не могу на это смотреть.',
+    calcOk:   'Поровну — так поровну. По-честному, без разборов.',
+    calcNo:   'Кто-то пил больше, но я не считаю. Поровну, и разошлись.',
+    stayYes:  'Хорошо. Счёт оставлю открытым, подойду, когда позовёте.',
+    stayNo:   'Как скажете. Я за стойкой.',
     paid:     'Оплачено. Приходите ещё, только не так громко.',
     tipOk:    'Спасибо. Я скажу повару, он редко такое слышит.'
   },
@@ -356,8 +359,8 @@ const CONFIG = {
   INTRO: [
     { x: 6.0, z: 4.4, h: 1.9, t: 'Каймак, вечер. Вот стол: садись, пей, закусывай. Друзья уже тут, официант уже на нас смотрит.',
       touch: 'Каймак, вечер. Вот стол: садись, пей, закусывай.' },
-    { x: 3.2, z: 1.1, h: 1.7, t: 'Барная стойка. Здесь дозаказываешь пиво, колу Аяну и «водку покрепче» — Азат оценит, ему всё равно нельзя за руль.',
-      touch: 'Барная стойка. Здесь пиво, кола и «водка покрепче».' },
+    { x: 3.2, z: 1.1, h: 1.7, t: 'Барная стойка. Здесь дозаказываешь пиво, колу Аяну и коньяк «5 звёзд» — Азат оценит, ему всё равно нельзя за руль.',
+      touch: 'Барная стойка. Здесь пиво, кола и коньяк «5 звёзд».' },
     { x: 9.9, z: 3.4, h: 2.1, t: 'Телевизор. «Кайрат», нарезки, споры про судей и про 2026-й. Без этого вечер не считается.',
       touch: 'Телевизор. «Кайрат», нарезки, споры про судей.' },
     { x: 6.0, z: 10.6, h: 1.9, t: 'Крыльцо за дверью. Перекур, воздух и такси домой, если совсем всё. Пошли, покажу.',
@@ -377,8 +380,8 @@ const CONFIG = {
 
   /* --- что бормочут друзья в разных зонах --- */
   AMBIENT: {
-    table: ['Ну чё, ещё по одной, бля?', 'Я не наелся, я только разогрелся, хули.', 'Кто последний баурсак взял, сука? Признавайтесь.', 'Алим, расслабься, счёт поделим, не очкуй.'],
-    bar:   ['Мне пиво, и без ваших «а может, чай», бля.', 'Бармен, а водка у вас точно покрепче? Не гони.', 'Сколько можно ждать, я тут не просто так стою, ёпта.'],
+    table: ['Ну чё, ещё по одной, бля?', 'Я не наелся, я только разогрелся, хули.', 'Кто последний баурсак взял, сука? Признавайтесь.', 'Алим, расслабься, вечер длинный, не очкуй.'],
+    bar:   ['Мне пиво, и без ваших «а может, чай», бля.', 'Бармен, а «5 звёзд» у вас точно настоящий? Не гони.', 'Сколько можно ждать, я тут не просто так стою, ёпта.'],
     tv:    ['Смотри, смотри! Он же один был, сука!', 'Это не офсайд, это судья пидор.', 'В 2009-м такой пас бы не отдали, блядь.', 'Шестьдесят пять очков, и второе место. Как так, пидоры?'],
     porch: ['Воздух какой. Холодный, честный, пиздец.', 'Ещё по одной, и я домой. Точно, бля.', 'Курить бросил, а тут опять, ёб твою.'],
     toilet: ['Сейчас умоюсь и вернусь другим человеком, бля.', 'Зеркало, не смотри на меня так, сука.']
@@ -4380,7 +4383,7 @@ const B$ = CONFIG.balance, FRIENDS = ['azat', 'alim', 'madik', 'ayan', 'kassym']
 /* ---------- состояние и сохранение ---------- */
 const KEY = 'kaimak-2026-1';
 let S = null, playing = false;
-const T0 = { smoking: false, push: null, lastPush: '', pushT: 70, react: 40, reactAt: {}, skip: null, tour: null, npcT: 14, billOpen: false, done: false };
+const T0 = { smoking: false, push: null, lastPush: '', pushT: 70, react: 40, reactAt: {}, skip: null, tour: null, npcT: 14, billOpen: false, billSnooze: 0, done: false };
 const newState = me => ({
   me, bill: CONFIG.start.bill, vibe: CONFIG.start.vibe, sat: CONFIG.start.sat, noise: CONFIG.start.noise,
   deg: { ...CONFIG.startDeg }, smokeSeen: [], smokeLast: -1, introDone: false, offered: false,
@@ -4952,7 +4955,7 @@ const nearTable = () => Math.hypot(me.x - TABLE.x, me.z - TABLE.z) < 2.3;
 const walkTo = async (c, k) => { const s = SEAT[k]; const ok = await go(c, s.at[0], s.at[1], s.yaw); if (ok) { seat(c, s); c.seatKey = k; } return ok; };
 
 function pour(who, kind, quiet) {
-  const d = CONFIG.drinks[kind], mul = who === 'madik' ? B$.madikDegMul : 1;
+  const d = CONFIG.drinks[kind] || CONFIG.drinks.beer, mul = who === 'madik' ? B$.madikDegMul : 1;
   const nz = Math.round(d.noise * (who === 'azat' ? B$.azatNoiseMul : 1));
   add({ bill: d.price, noise: nz, sat: d.sat, deg: { [who]: Math.round(d.deg * mul) } }, true);
   if (!quiet) toast(`${CONFIG.names[who]}: ${d.t.toLowerCase()} +${Math.round(d.deg * mul)}°, счёт +${money(d.price)}`);
@@ -4965,7 +4968,7 @@ async function clinkWith(npc) {
   await say(me, pick(['Дзынь!', 'За «Южный Барс» с 2009-го!', 'Ну, будем, пидоры!', 'За нас и за «Кайрат»!']));
   await say(npc, pick(['Дзынь, брат.', 'За 2009-й!', 'О, вот это по-нашему.', 'Ты меня уважаешь? Тогда пей до дна.']));
   add({ vibe: B$.clinkVibe, noise: 3 });
-  if (chance(.6)) pour(w, chance(.4) && w === 'azat' ? 'vodka' : 'beer', true);
+  if (chance(.6)) pour(w, chance(.4) && w === 'azat' ? 'cognac' : 'beer', true);
   await wait(.5);
 }
 
@@ -4973,7 +4976,7 @@ async function tableMenu() {
   scenario(async () => {
     const near = nearTable(), here = whoAtTable().length;
     const i = await ask(me, `Общий стол. ${here ? 'Компания на месте.' : 'Пока пусто.'} Счёт: ${money(S.bill)}.`, [
-      { t: near && me.seatKey ? 'Встать из-за стола' : 'Сесть за стол', sub: near ? '' : 'подойти ближе' },
+      me.seatKey ? { t: 'Встать из-за стола', sub: 'или просто нажми WASD' } : { t: 'Сесть за стол', sub: near ? 'или нажми E у стола' : 'подойти ближе' },
       { t: 'Выпить', sub: S.me === 'ayan' ? 'кола' : 'пиво или покрепче' },
       { t: 'Закусить', sub: 'баурсаки, самса, чечил, шашлык, чебуреки' },
       { t: 'Снять рилс / сторис', sub: 'вспышка, охваты' },
@@ -4981,7 +4984,7 @@ async function tableMenu() {
     ], 'Отойти');
     if (i < 0) return;
     if (i === 0) {
-      if (me.seatKey) { standUp(me); me.seatKey = null; say(me, 'Встал. Ноги затекли, зато видно всех.'); return; }
+      if (me.seatKey || me.back || me.pose === 'sit') { standUp(me); me.seatKey = null; say(me, 'Встал. Ноги затекли, зато видно всех.'); return; }
       const ok = await walkTo(me, freeTableSeat());
       if (ok) { S.toasts = (S.toasts || 0); say(me, pick(['Сел, бля. Наконец-то.', 'Вот моё место, я его заслужил.', 'Сесть за стол — уже половина вечера, хули.'])); }
       return;
@@ -5016,17 +5019,17 @@ async function drinkFlow() {
     await say(me, CONFIG.drinks.beer.line);
     return;
   }
-  const kind = w === 'azat' ? 'vodka' : 'beer';
+  const kind = w === 'azat' ? 'cognac' : 'beer';
   const j = await ask(me, 'Что пьём?', [
     { t: 'Пиво', sub: money(CONFIG.drinks.beer.price) },
-    { t: 'Водка покрепче', sub: money(CONFIG.drinks.vodka.price) + (w === 'azat' ? ', Азат одобряет' : '') }
+    { t: 'Коньяк 5 звёзд', sub: money(CONFIG.drinks.cognac.price) + (w === 'azat' ? ', Азат одобряет' : '') }
   ], 'Передумал');
   if (j < 0) return;
-  const k = j === 0 ? 'beer' : 'vodka';
-  if (k === 'vodka' && w !== 'azat') await say(me, pick(['Водка? Ну ладно. Один раз живём.', 'Покрепче — значит покрепче. Азат, ты доволен?']));
+  const k = j === 0 ? 'beer' : 'cognac';
+  if (k === 'cognac' && w !== 'azat') await say(me, pick(['Коньяк? Ну ладно. Один раз живём.', 'Покрепче — значит «5 звёзд». Азат, ты доволен?']));
   me.pose = 'drink'; await wait(.9); me.pose = 'stand';
   SFX.gulp(); pour(w, k, true); await say(me, CONFIG.drinks[k].line);
-  if (k === 'vodka') { const a = npcs.find(n => n.who === 'azat'); if (a) await say(a, pick(['Вот! Вот это по-мужски!', 'Уважаю. Наконец-то нормальный человек за столом.'])); }
+  if (k === 'cognac') { const a = npcs.find(n => n.who === 'azat'); if (a) await say(a, pick(['Вот! Вот это по-мужски!', '«Пять звёзд»! Уважаю. Наконец-то нормальный человек за столом.'])); }
 }
 
 async function eatFlow() {
@@ -5038,7 +5041,7 @@ async function eatFlow() {
   me.pose = 'work'; await wait(.8); me.pose = 'stand';
   SFX.pop(); await say(me, m.line);
   const n = pick(npcs);
-  if (chance(.5)) await say(n, pick(['Вот это по-нашему.', 'Дай и мне, ты что, один жрёшь?', 'Наконец-то, а то сидим как на собрании.', 'Алим, не смотри на цены, смотри на людей.']));
+  if (chance(.5)) await say(n, pick(['Вот это по-нашему.', 'Дай и мне, ты что, один жрёшь?', 'Наконец-то, а то сидим как на собрании.', 'Азат, не хватай всё, оставь людям.']));
 }
 
 async function reelFlow() {
@@ -5070,14 +5073,14 @@ async function barFlow() {
     const i = await ask(me, `Барная стойка. Счёт: ${money(S.bill)}.`, [
       { t: 'Пиво', sub: money(CONFIG.drinks.beer.price) },
       { t: 'Колу Аяну', sub: money(CONFIG.drinks.cola.price) },
-      { t: 'Водку покрепче', sub: money(CONFIG.drinks.vodka.price) },
+      { t: 'Коньяк 5 звёзд', sub: money(CONFIG.drinks.cognac.price) },
       { t: 'Порцию закусок', sub: 'на выбор' },
       { t: 'Поболтать с барменом', sub: '' }
     ], 'Отойти');
     if (i < 0) return;
     if (i === 0) { pour(S.me === 'ayan' ? 'ayan' : S.me, 'beer'); S.barOrders++; await say(me, CONFIG.drinks.beer.line); }
     if (i === 1) { pour('ayan', 'cola'); S.barOrders++; await say(me, 'Кола для Аяна. Он кивнул так, будто это орден.'); }
-    if (i === 2) { pour(S.me === 'ayan' ? 'ayan' : S.me, 'vodka'); S.barOrders++; const a = npcs.find(n => n.who === 'azat'); if (a) await say(a, 'Вот это разговор!'); }
+    if (i === 2) { pour(S.me === 'ayan' ? 'ayan' : S.me, 'cognac'); S.barOrders++; const a = npcs.find(n => n.who === 'azat'); if (a) await say(a, 'Вот это разговор! «Пять звёзд» — это тебе не пиво.'); }
     if (i === 3) return eatFlow();
     if (i === 4) { add({ vibe: B$.barChatVibe }); await say(me, pick(CONFIG.FLAVOR.bar)); }
   });
@@ -5128,6 +5131,7 @@ async function smokeFlow() {
   scenario(() => useNpc(async () => {
     const mate = smokeMate || pick(npcs); smokeMate = null;
     const k = nextSmoke();
+    try {
     await Promise.all([go(me, 6.3, -2.0, PI), go(mate, 5.4, -1.6, PI)]);
     me.pose = mate.pose = 'smoke';
     S.porch++; add({ vibe: B$.porchVibe, noise: B$.porchNoise, deg: { [S.me]: B$.porchDeg } }, true);
@@ -5142,9 +5146,9 @@ async function smokeFlow() {
         await readLine(c, t);
       }
     }
-    me.pose = mate.pose = 'stand';
     add({ vibe: 3 });
     await say(me, pick(['Всё, воздух. Пошли обратно, там пиво стынет.', 'На улице хорошо. Холодно и честно.', 'Подышали — и снова к столу.']));
+    } finally { me.pose = 'stand'; mate.pose = 'stand'; }
   }));
 }
 
@@ -5244,9 +5248,16 @@ async function billFlow(fast) {
         { t: W.opts.cola, sub: usedCola ? 'уже' : '−800 ₸', off: usedCola ? 'уже спросили' : '' },
         { t: W.opts.vodka, sub: usedVodka ? 'уже' : 'на Азата', off: usedVodka ? 'уже спросили' : '' },
         { t: W.opts.discount, sub: usedDisc ? 'уже' : '−10%', off: usedDisc ? 'уже спросили' : '' },
-        { t: W.opts.calc, sub: usedCalc ? 'уже' : 'Алим посчитает', off: usedCalc ? 'уже пробовали' : '' },
-        { t: W.opts.pay, sub: money(S.bill) }
+        { t: W.opts.calc, sub: usedCalc ? 'уже' : 'по-честному', off: usedCalc ? 'уже пробовали' : '' },
+        { t: W.opts.pay, sub: money(S.bill) },
+        { t: W.opts.stay || 'Сидим дальше', sub: 'счёт останется открытым' }
       ], null);
+      if (i === 5) {
+        S.billOpen = false; T0.billSnooze = 120; hud(); save();
+        await say(waiterC, chance(.5) ? W.stayYes : W.stayNo);
+        await go(waiterC, 2.6, .5, 0);
+        return;
+      }
       if (i === 0) {
         usedCola = true;
         if (S.me === 'ayan' || chance(.55)) { S.bill = Math.max(0, S.bill - 800); await say(waiterC, W.colaOk); }
@@ -5255,7 +5266,7 @@ async function billFlow(fast) {
       }
       if (i === 1) {
         usedVodka = true;
-        if (chance(.5)) { S.bill = Math.max(0, S.bill - 1500); await say(waiterC, W.vodkaOk); const a = npcs.find(n => n.who === 'azat'); if (a) await say(a, 'Э, я всё слышал!'); }
+        if (chance(.5)) { S.bill = Math.max(0, S.bill - CONFIG.drinks.cognac.price); await say(waiterC, W.vodkaOk); const a = npcs.find(n => n.who === 'azat'); if (a) await say(a, 'Э, я всё слышал!'); }
         else await say(waiterC, W.vodkaNo);
         hud();
       }
@@ -5267,12 +5278,8 @@ async function billFlow(fast) {
       }
       if (i === 3) {
         usedCalc = true;
-        const al = npcs.find(n => n.who === 'alim');
-        if (al && chance(.6)) {
-          await say(al, 'Так. Считаю по позициям. Не смотрите на меня так.');
-          const cut = Math.round(S.bill * .07); S.bill -= cut;
-          await say(waiterC, W.calcOk); await say(al, `Вот, ${money(cut)} убрал. Я знал, что тут накрутили.`);
-        } else { await say(waiterC, W.calcNo); if (al) await say(al, 'Он прав. Я сбился на третьей позиции.'); }
+        if (chance(.5)) { await say(waiterC, W.calcOk); add({ vibe: 3 }); }
+        else await say(waiterC, W.calcNo);
         hud();
       }
       if (i === 4) {
@@ -5291,7 +5298,7 @@ async function billFlow(fast) {
       }
     }
     const al = npcs.find(n => n.who === 'alim');
-    if (al) await say(al, pick(['Ну наконец-то. Я думал, мы тут до утра.', 'Счёт закрыт. Теперь можно спокойно ехать домой.']));
+    if (al) await say(al, pick(['Ну наконец-то. Я думал, мы тут до утра.', 'Всё, я домой. И это не обсуждается.']));
     S.billOpen = false;
     await endNight('счёт');
   });
@@ -5409,7 +5416,7 @@ async function npcTicks(n, dt) {
     const w = n.who;
     if (w === 'azat') {
       add({ noise: Math.round(4 * B$.azatNoiseMul), vibe: 1 }, true);
-      if (chance(.5)) say(n, pick(['Я ВАМ ГОВОРЮ, ЭТО БЫЛ ПЕНАЛЬТИ, БЛЯ!', 'НУ ГДЕ ВОДКА, Я СПРАШИВАЮ, ПИДОРЫ?', 'ВОТ В 2009-М СУДЬИ БЫЛИ ЧЕСТНЕЕ, СУКА!', 'АЛИМ, ТЫ СОГЛАСЕН ИЛИ НЕТ?!']));
+      if (chance(.5)) say(n, pick(['Я ВАМ ГОВОРЮ, ЭТО БЫЛ ПЕНАЛЬТИ, БЛЯ!', 'НУ ГДЕ КОНЬЯК, Я СПРАШИВАЮ, ПИДОРЫ?', 'ВОТ В 2009-М СУДЬИ БЫЛИ ЧЕСТНЕЕ, СУКА!', 'АЛИМ, ТЫ СОГЛАСЕН ИЛИ НЕТ?!']));
     } else if (w === 'madik') {
       if (S.sat > 30 && chance(B$.madikSlipChance)) { add({ deg: { madik: 6 } }, true); if (chance(.45)) say(n, pick(['Я вообще не пью, но за компанию можно.', 'Мне чуть-чуть. Я контролирую.', 'Брат, ты меня уважаешь? Тогда ещё по одной.'])); }
     } else if (w === 'ayan') {
@@ -5447,7 +5454,7 @@ const memo = () => {
   if (busy || dlg || !playing) return;
   scenario(async () => {
     const text = ['Что где:', '• Стол в центре — выпить, закусить, снять сторис, спровоцировать спор.',
-      '• Барная стойка — пиво, кола Аяну, водка покрепче, закуски, бармен.',
+      '• Барная стойка — пиво, кола Аяну, коньяк «5 звёзд», закуски, бармен.',
       '• Телевизор на стене — «Кайрат», нарезки, споры про судей.',
       '• Крыльцо за дверью — перекур, воздух и такси домой.',
       '• Туалет справа — зеркало и холодная вода.',
@@ -5487,7 +5494,7 @@ $('prompt').querySelector('.more').onclick = e => { e.stopPropagation(); cycle()
 $('c').addEventListener('click', () => { if (T0.skip) T0.skip(); });
 $('eb').onclick = act;
 $('rl').onclick = () => turn(-1); $('rr').onclick = () => turn(1);
-$('billb').onclick = () => { if (!busy && !dlg && playing && !S.paid) billFlow(); };
+$('billb').onclick = () => { if (!busy && !dlg && playing && !S.paid) { T0.billSnooze = 0; billFlow(); } };
 $('help').onclick = memo;
 $('night').onclick = () => { dim = !dim; hud(); };
 $('mute').onclick = () => { muted = !muted; hud(); };
@@ -5540,12 +5547,13 @@ function frame(ms) {
       const u = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + joy[1];
       const l = Math.hypot(r, u);
       if (l > .1) {
+        // любая попытка движения снимает посадку и возвращает управление
+        if (me.seatKey || me.back || me.pose === 'sit') { standUp(me); me.seatKey = null; }
         const a = camGoal(), k = 2.6 * dt / Math.max(1, l);
         const dx = (r * Math.cos(a) - u * Math.sin(a)) * k, dz = (-r * Math.sin(a) - u * Math.cos(a)) * k;
         me.ty = Math.atan2(dx, dz); me.moving = true;
         if (!hit(me.x + dx, me.z)) me.x += dx;
         if (!hit(me.x, me.z + dz)) me.z += dz;
-        if (me.seatKey) { me.seatKey = null; me.pose = 'stand'; }
       }
     }
     for (const n of npcs) { n.moving = false; stepPath(n, dt); npcTicks(n, dt); }
@@ -5554,7 +5562,8 @@ function frame(ms) {
     if (!busy && !dlg && !T0.push) {
       if ((T0.pushT -= dt) <= 0) { T0.pushT = rnd(...B$.pushEvery); pushEvent(); }
       if ((T0.react -= dt) <= 0) { T0.react = rnd(40, 70); reactState(); }
-      if (!S.paid && (S.noise >= B$.noiseWaiterAt || S.bill >= CONFIG.billCfg.autoAt)) billFlow();
+      if (T0.billSnooze > 0) T0.billSnooze -= dt;
+      if (!S.paid && !S.billOpen && T0.billSnooze <= 0 && (S.noise >= B$.noiseWaiterAt || S.bill >= CONFIG.billCfg.autoAt)) billFlow();
     }
     const z = zone(me.x, me.z), wt = z === 'porch' ? 'Каймак • крыльцо' : z === 'wc' ? 'Каймак • туалет' : 'Каймак • зал';
     if (wt !== whereTxt) { whereTxt = wt; $('where').textContent = wt; }
@@ -5675,7 +5684,7 @@ function begin(s, fresh) {
   audioOn(); S = s; me = chars[S.me];
   npcs.length = 0; for (const w of FRIENDS) if (w !== S.me) npcs.push(chars[w]);
   for (const c of [...npcs, me, waiterC]) { halt(c); c.back = null; c.seatKey = null; c.pose = 'stand'; c.y = 0; c.g.visible = true; }
-  Object.assign(T0, { smoking: false, push: null, lastPush: '', pushT: B$.pushFirst, react: rnd(35, 60), reactAt: {}, skip: null, tour: null, npcT: 14, billOpen: false, done: false });
+  Object.assign(T0, { smoking: false, push: null, lastPush: '', pushT: B$.pushFirst, react: rnd(35, 60), reactAt: {}, skip: null, tour: null, npcT: 14, billOpen: false, billSnooze: 0, done: false });
   $('push').classList.add('hide'); document.body.classList.remove('dlgopen');
   me.x = 6.2; me.z = 6.5; me.ty = me.yaw = PI; me.seatKey = null;
   focus.set(me.x, 0, me.z);
