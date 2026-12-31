@@ -5127,8 +5127,7 @@ function nextSmoke() {
   if (k === undefined) return -1;
   seen.push(k); S.smokeLast = k; save(); return k;
 }
-async function smokeFlow() {
-  scenario(() => useNpc(async () => {
+async function smokeRun() {
     const mate = smokeMate || pick(npcs); smokeMate = null;
     const k = nextSmoke();
     try {
@@ -5149,8 +5148,8 @@ async function smokeFlow() {
     add({ vibe: 3 });
     await say(me, pick(['Всё, воздух. Пошли обратно, там пиво стынет.', 'На улице хорошо. Холодно и честно.', 'Подышали — и снова к столу.']));
     } finally { me.pose = 'stand'; mate.pose = 'stand'; }
-  }));
 }
+function smokeFlow() { return scenario(() => useNpc(smokeRun)); }
 
 async function porchFlow() {
   scenario(async () => {
@@ -5160,7 +5159,7 @@ async function porchFlow() {
       { t: 'Заказать такси домой', sub: 'закончить вечер' }
     ], 'Остаться');
     if (i < 0) return;
-    if (i === 0) return smokeFlow();
+    if (i === 0) return useNpc(smokeRun);
     if (i === 1) { add({ deg: { [S.me]: B$.porchDeg }, noise: B$.porchNoise, vibe: 2 }); await work('Дышим…', 1.6); await say(me, pick(['Воздух. Просто воздух, и уже легче.', 'Пять минут на улице стоят двух часов за столом.'])); }
     if (i === 2) return taxiFlow();
   });
@@ -5203,7 +5202,7 @@ async function talkNpc(n) {
       add({ vibe: 5, noise: 4 }); S.args++;
       return;
     }
-    if (i === 3) { smokeMate = n; return smokeFlow(); }
+    if (i === 3) { smokeMate = n; return useNpc(smokeRun); }
     if (i === 4) {
       await Promise.all([go(me, 9.2, 3.9, PI / 2), go(n, 9.2, 3.1, PI / 2)]);
       await say(n, pick(['Ща посмотрим, что там наши творят.', 'Только не начинай про судью, я сам начну.']));
@@ -5480,6 +5479,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (T0.push && /^(Digit|Numpad)(\d)$/.test(e.code)) { const b = $('push').querySelectorAll('.ops button')[+RegExp.$2 - 1]; if (b) b.click(); return; }
+  if ((e.code === 'KeyE' || e.code === 'Space') && T0.skip) { e.preventDefault(); T0.skip(); return; }
   if (e.code === 'KeyE' || e.code === 'Space') act();
   if (e.code === 'KeyF') cycle();
   if (e.code === 'KeyX') ignorePush();
@@ -5489,10 +5489,10 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { keys[e.code] = 0; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = 0; joy = [0, 0]; });
 addEventListener('pointerdown', audioOn);
-$('prompt').onclick = act;
+$('prompt').onclick = () => { if (T0.skip) return T0.skip(); act(); };
 $('prompt').querySelector('.more').onclick = e => { e.stopPropagation(); cycle(); };
 $('c').addEventListener('click', () => { if (T0.skip) T0.skip(); });
-$('eb').onclick = act;
+$('eb').onclick = () => { if (T0.skip) return T0.skip(); act(); };
 $('rl').onclick = () => turn(-1); $('rr').onclick = () => turn(1);
 $('billb').onclick = () => { if (!busy && !dlg && playing && !S.paid) { T0.billSnooze = 0; billFlow(); } };
 $('help').onclick = memo;
